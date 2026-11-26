@@ -15,8 +15,8 @@ type Plant = {
 
 const plants: Plant[] = [
   {
-    tab: "Plant 1",
-    image: "/images/plant-1.jpg",
+    tab: "Devanahalli – Unit 1",
+    image: "/images/plants/devanahalli-unit-1.jpg",
     mapQuery: "13.2992142,77.6707173",
     headline:
       "A proven and reliable facility with over a decade of operational experience, supporting residential and infrastructure projects with consistent material supply.",
@@ -29,8 +29,8 @@ const plants: Plant[] = [
     coverage: "Core supply to North Bangalore construction zones",
   },
   {
-    tab: "Plant 2",
-    image: "/images/plant-2.jpg",
+    tab: "Devanahalli – Unit 2",
+    image: "/images/plants/devanahalli-unit-2.jpg",
     mapQuery: "13.3052827,77.6712152",
     headline:
       "A next-generation plant designed for higher consistency, optimized particle shape, and reduced variability in output. Built to handle large-scale infrastructure and high-volume concrete demand with improved efficiency and quality control.",
@@ -44,8 +44,8 @@ const plants: Plant[] = [
       "Major towns (Yelahanka, Devanahalli, Chikkaballapur, Doddaballapur), Industrial zones (KIADB Aerospace Park, Hardware Park, Devanahalli Industrial Area), Airport ecosystem (KIAL, Aerocity, Airport Business Park), Strategic infrastructure corridors (NH-44, STRR, airport corridor developments)",
   },
   {
-    tab: "Plant 3",
-    image: "/images/plant-3.jpg",
+    tab: "Vemgal Unit",
+    image: "/images/plants/vemgal-unit.jpg",
     mapQuery: "13.1863799,78.0620635",
     headline:
       "Strategically positioned to serve East Bangalore and the Kolar belt, enabling faster delivery cycles and reduced logistics costs for nearby projects.",
@@ -104,7 +104,7 @@ export default function PlantsShowcase() {
               <button
                 key={p.tab}
                 onClick={() => setActive(i)}
-                className={`h-11 flex-1 px-2 text-sm sm:flex-none sm:w-[198px] sm:text-lg font-medium transition-colors duration-300 ${
+                className={`min-h-11 flex-1 px-2 py-1.5 text-sm leading-tight sm:flex-none sm:min-w-[198px] sm:px-6 sm:text-lg font-medium transition-colors duration-300 ${
                   active === i
                     ? "bg-[var(--color-brand)] text-white border border-[var(--color-brand)]"
                     : "bg-white text-[#333] border border-[#A2A2A2] hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
@@ -122,7 +122,7 @@ export default function PlantsShowcase() {
           >
             <Image
               src={plant.image}
-              alt={`Plant ${active + 1}`}
+              alt={`${plant.tab} – aerial view`}
               fill
               loading="lazy"
               sizes="100vw"

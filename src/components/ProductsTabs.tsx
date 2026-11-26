@@ -20,15 +20,15 @@ const groups: Group[] = [
     description:
       "Fine, uniformly graded sand processed for surface applications. Ensures smooth finish, reduced cracking, and strong adhesion in plastering and finishing layers.",
     items: ["Manufactured Sand (M-Sand)", "Plastering Sand (P-Sand)"],
-    image: "/images/product-fine.jpg",
+    image: "/images/products/fine-aggregates.jpg",
   },
   {
-    id: "course-aggregates",
-    tab: "Course Aggregates",
+    id: "coarse-aggregates",
+    tab: "Coarse Aggregates",
     description:
       "Machine-crushed and screened aggregates with controlled particle size distribution and minimal flakiness.",
     items: ["6mm Aggregate", "12mm Aggregate", "20mm Aggregate", "40mm Aggregate"],
-    image: "/images/product-course.jpg",
+    image: "/images/products/coarse-aggregates.jpg",
   },
   {
     id: "road-construction-materials",
@@ -36,7 +36,7 @@ const groups: Group[] = [
     description:
       "Engineered materials for load distribution and pavement strength.",
     items: ["Wet Mix Macadam (WMM)", "Granular Sub Base (GSB)"],
-    image: "/images/product-road.jpg",
+    image: "/images/products/road-construction.jpg",
   },
 ];
 

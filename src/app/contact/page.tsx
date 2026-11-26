@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
+import FaqSection from "@/components/FaqSection";
 
 export const metadata: Metadata = {
   title: "Contact Us | Dakshayani Minerals",
@@ -17,6 +18,7 @@ export default function ContactPage() {
         image="/images/hero-bg.jpg"
       />
       <ContactForm />
+      <FaqSection />
     </>
   );
 }

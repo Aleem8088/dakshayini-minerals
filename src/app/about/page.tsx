@@ -59,13 +59,13 @@ export default function AboutPage() {
         overlayClass="bg-black/80"
       />
 
-      {/* About the Brand */}
+      {/* About Dakshayani Minerals */}
       <section className="w-full bg-[var(--color-cream)] px-6 md:px-[100px] py-16 md:py-[100px]">
         <div className="mx-auto max-w-[1240px]">
           <ScrollReveal>
             <div className="max-w-[1030px] flex flex-col gap-5">
               <h2 className="small-caps text-3xl sm:text-[40px] font-semibold leading-[1.2] text-[#2B3A2E]">
-                About the Brand
+                About Dakshayani Minerals
               </h2>
               <div className="flex flex-col gap-5">
                 <p className="text-base leading-[1.5] text-[#333]">

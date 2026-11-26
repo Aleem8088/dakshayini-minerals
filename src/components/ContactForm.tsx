@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
+import { materialGroups } from "@/lib/products";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -9,14 +10,27 @@ export default function ContactForm() {
     phone: "",
     email: "",
     company: "",
-    material: "",
     description: "",
   });
+  const [materials, setMaterials] = useState<string[]>([]);
+  const [materialError, setMaterialError] = useState(false);
+
+  const toggleMaterial = (value: string) => {
+    setMaterialError(false);
+    setMaterials((prev) =>
+      prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
+    );
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (materials.length === 0) {
+      setMaterialError(true);
+      return;
+    }
     alert("Thank you! We will get back to you within 24 hours.");
-    setFormData({ name: "", phone: "", email: "", company: "", material: "", description: "" });
+    setFormData({ name: "", phone: "", email: "", company: "", description: "" });
+    setMaterials([]);
   };
 
   return (
@@ -94,24 +108,54 @@ export default function ContactForm() {
                   </div>
                 </div>
 
-                <div>
-                  <label className="small-caps block text-xl font-medium text-[#2B3A2E] mb-2">
-                    Material Required
-                  </label>
-                  <select
-                    value={formData.material}
-                    onChange={(e) => setFormData({ ...formData, material: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#E8DDD0] text-base placeholder:text-[#868686] focus:outline-none focus:border-[var(--color-brand)] transition-colors bg-white"
-                    required
-                  >
-                    <option value="">Select material type</option>
-                    <option value="m-sand">M-Sand</option>
-                    <option value="p-sand">P-Sand</option>
-                    <option value="w-sand">W-Sand</option>
-                    <option value="aggregates">Aggregates (6mm, 12mm, 20mm, 40mm)</option>
-                    <option value="gsb">GSB &amp; Wet Mix Macadam</option>
-                  </select>
-                </div>
+                <fieldset>
+                  <legend className="small-caps block text-xl font-medium text-[#2B3A2E] mb-2">
+                    Materials Required{" "}
+                    <span className="text-base font-normal [font-variant-caps:normal] text-[#868686]">
+                      (select one or more)
+                    </span>
+                  </legend>
+                  <div className="flex flex-col gap-4">
+                    {materialGroups.map((g) => (
+                      <div key={g.group}>
+                        <p className="mb-2 text-sm font-medium text-[#58534F]">{g.group}</p>
+                        <div className="flex flex-wrap gap-2.5">
+                          {g.options.map((o) => {
+                            const checked = materials.includes(o.value);
+                            return (
+                              <label
+                                key={o.value}
+                                className={`cursor-pointer select-none border px-4 py-2 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-brand)] ${
+                                  checked
+                                    ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-white"
+                                    : "border-[#E8DDD0] bg-white text-[#333] hover:border-[var(--color-brand)]"
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  className="sr-only"
+                                  checked={checked}
+                                  onChange={() => toggleMaterial(o.value)}
+                                />
+                                {o.label}
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-3 text-sm text-[#58534F]" aria-live="polite">
+                    {materials.length > 0
+                      ? `${materials.length} material${materials.length > 1 ? "s" : ""} selected`
+                      : "Pick every material you need in this enquiry."}
+                  </p>
+                  {materialError && (
+                    <p role="alert" className="mt-1 text-sm font-medium text-red-600">
+                      Please select at least one material.
+                    </p>
+                  )}
+                </fieldset>
 
                 <div>
                   <label className="small-caps block text-xl font-medium text-[#2B3A2E] mb-2">

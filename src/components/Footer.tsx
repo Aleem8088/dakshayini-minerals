@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { SITE } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -6,12 +8,21 @@ export default function Footer() {
       <div className="mx-auto max-w-[1240px]">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.5fr] lg:gap-16">
           <div className="order-last lg:order-1 flex flex-col gap-5 sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="flex flex-col gap-[4.9px]">
-              <span className="font-[family-name:var(--font-barlow-condensed)] text-2xl text-black">
-                Dakshayani Minerals
-              </span>
-              <span className="text-xs tracking-[0.2em] text-[#474747]">
-                M-SAND AND AGGREGATES
+            <Link href="/" className="flex items-center gap-3">
+              <Image
+                src="/images/logo.png"
+                alt=""
+                width={52}
+                height={52}
+                className="h-[52px] w-[52px] shrink-0 border border-black/10"
+              />
+              <span className="flex flex-col gap-[4.9px]">
+                <span className="font-[family-name:var(--font-barlow-condensed)] text-2xl text-black">
+                  {SITE.name}
+                </span>
+                <span className="text-xs tracking-[0.2em] text-[#474747]">
+                  MANUFACTURED SAND AND AGGREGATES
+                </span>
               </span>
             </Link>
             <p className="text-base text-[var(--color-text)] leading-relaxed">
@@ -26,7 +37,7 @@ export default function Footer() {
             <div className="flex flex-col gap-5">
               {[
                 { label: "Fine Aggregates", href: "/products" },
-                { label: "Course Aggregates", href: "/products" },
+                { label: "Coarse Aggregates", href: "/products" },
                 { label: "Road Construction Materials", href: "/products" },
               ].map((link) => (
                 <Link key={link.label} href={link.href} className="text-base text-[var(--color-text)] hover:text-black transition-colors">
@@ -48,16 +59,22 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-1.5">
                 <img src="/icons/footer-phone.svg" alt="" className="w-[18px] h-[18px] shrink-0" />
-                <span className="text-base text-[var(--color-text)]">+91 9108438243</span>
+                <span className="text-base text-[var(--color-text)]">{SITE.phoneDisplay}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <img src="/icons/footer-email.svg" alt="" className="w-[18px] h-[18px] shrink-0" />
-                <span className="text-base text-[var(--color-text)]">dakshayinimsand@gmail.com</span>
+                <span className="text-base text-[var(--color-text)]">{SITE.email}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <img src="/icons/footer-clock.svg" alt="" className="w-[18px] h-[18px] shrink-0" />
                 <span className="text-base text-[var(--color-text)]">Mon&ndash;Sat: 8AM &ndash; 6PM</span>
               </div>
+              <Link
+                href="/payment"
+                className="small-caps self-start border border-[var(--color-brand)] px-4 py-2 text-base font-medium text-[var(--color-brand)] transition-colors duration-300 hover:bg-[var(--color-brand)] hover:text-white"
+              >
+                Make a Payment
+              </Link>
             </div>
           </div>
         </div>

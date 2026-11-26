@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import ArrowIcon from "./ArrowIcon";
@@ -16,8 +17,11 @@ const heroPages = ["/", "/about", "/products", "/plants", "/process"];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
   const pathname = usePathname();
+  // The mobile menu counts as open only on the page it was opened from, so it
+  // closes by itself on navigation without needing an effect.
+  const mobileOpen = openPath === pathname;
   const isHeroPage = heroPages.includes(pathname);
 
   useEffect(() => {
@@ -43,10 +47,6 @@ export default function Header() {
     };
   }, [pathname]);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
   const showWhiteText = isHeroPage && !scrolled;
 
   return (
@@ -55,9 +55,9 @@ export default function Header() {
         scrolled || !isHeroPage ? "bg-white shadow-sm" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-[100px] py-[20px]">
+      <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-10 lg:px-[100px] py-[20px]">
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={() => setOpenPath(mobileOpen ? null : pathname)}
           className="md:hidden p-2 -ml-2"
           aria-label="Toggle menu"
         >
@@ -77,20 +77,34 @@ export default function Header() {
           </svg>
         </button>
 
-        <Link href="/" className="hidden md:flex flex-col gap-[4.9px]">
-          <span
-            className={`font-[family-name:var(--font-barlow-condensed)] text-2xl transition-colors duration-300 ${
-              showWhiteText ? "text-white" : "text-black"
-            }`}
-          >
-            Dakshayani Minerals
-          </span>
-          <span
-            className={`text-xs tracking-[2.45px] transition-colors duration-300 ${
-              showWhiteText ? "text-[#B6B6B6]" : "text-[#474747]"
-            }`}
-          >
-            M-SAND AND AGGREGATES
+        <Link
+          href="/"
+          aria-label="Dakshayani Minerals – home"
+          className="flex items-center gap-3"
+        >
+          <Image
+            src="/images/logo.png"
+            alt=""
+            width={44}
+            height={44}
+            priority
+            className="h-11 w-11 shrink-0 border border-black/10"
+          />
+          <span className="hidden md:flex flex-col gap-[4.9px]">
+            <span
+              className={`font-[family-name:var(--font-barlow-condensed)] whitespace-nowrap text-2xl transition-colors duration-300 ${
+                showWhiteText ? "text-white" : "text-black"
+              }`}
+            >
+              Dakshayani Minerals
+            </span>
+            <span
+              className={`hidden whitespace-nowrap text-xs tracking-[1.8px] transition-colors duration-300 lg:block ${
+                showWhiteText ? "text-[#B6B6B6]" : "text-[#474747]"
+              }`}
+            >
+              MANUFACTURED SAND AND AGGREGATES
+            </span>
           </span>
         </Link>
 
@@ -120,7 +134,7 @@ export default function Header() {
           </div>
           <Link
             href="/contact"
-            className={`small-caps px-[14px] py-[10px] text-base font-medium border transition-colors duration-300 hover:bg-[var(--color-brand)] hover:border-[var(--color-brand)] hover:text-white ${
+            className={`small-caps whitespace-nowrap px-[14px] py-[10px] text-base font-medium border transition-colors duration-300 hover:bg-[var(--color-brand)] hover:border-[var(--color-brand)] hover:text-white ${
               showWhiteText
                 ? "text-white border-white"
                 : "text-black border-black/30"

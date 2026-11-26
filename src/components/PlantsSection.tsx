@@ -6,25 +6,25 @@ import Carousel from "./Carousel";
 
 const plants = [
   {
-    unit: "Unit 01",
-    name: "Devanahalli Plant",
+    unit: "01",
+    name: "Devanahalli – Unit 1",
     description:
       "well-established facility supporting North Bangalore for over a decade. Produces 6mm, 12mm, 20mm, 40mm aggregates and M-Sand, P-Sand, W-Sand with consistent output for residential and infrastructure projects.",
-    image: "/images/plant-1.jpg",
+    image: "/images/plants/devanahalli-unit-1.jpg",
   },
   {
-    unit: "Unit 02",
-    name: "Devanahalli Plant",
+    unit: "02",
+    name: "Devanahalli – Unit 2",
     description:
       "A state-of the art plant with up to 300 TPH capacity, designed for higher consistency and precision. Supplies the entire North Bangalore region with high-quality aggregates and sand for large-scale construction demand.",
-    image: "/images/plant-2.jpg",
+    image: "/images/plants/devanahalli-unit-2.jpg",
   },
   {
-    unit: "Unit 03",
-    name: "Vemgal Plant",
+    unit: "03",
+    name: "Vemgal Unit",
     description:
       "Strategically located to serve East Bangalore and nearby regions within a 20 km radius. Enables faster delivery to areas like Whitefield, KR Puram, Hoskote, and Kolar, ensuring efficient regional supply.",
-    image: "/images/plant-3.jpg",
+    image: "/images/plants/vemgal-unit.jpg",
   },
 ];
 

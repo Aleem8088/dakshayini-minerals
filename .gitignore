@@ -35,6 +35,11 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# client handover notes (contain credentials)
+*Handover*.docx
+*Handover*.pdf
+~$*.docx
+
 # vercel
 .vercel
 
