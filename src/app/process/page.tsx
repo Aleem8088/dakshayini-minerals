@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ProcessSteps from "@/components/ProcessSteps";
+import QuoteCTA from "@/components/QuoteCTA";
 
 export const metadata: Metadata = {
   title: "Our Process | Dakshayani Minerals",
   description:
     "Our end-to-end production process — from certified quarries to quality-verified dispatch — delivering precision-graded aggregates and manufactured sand.",
+  alternates: { canonical: "/process" },
 };
 
 export default function ProcessPage() {
@@ -34,6 +36,7 @@ export default function ProcessPage() {
           <ProcessSteps />
         </div>
       </section>
+      <QuoteCTA />
     </>
   );
 }

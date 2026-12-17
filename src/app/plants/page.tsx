@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ScrollReveal from "@/components/ScrollReveal";
 import PlantsShowcase from "@/components/PlantsShowcase";
+import QuoteCTA from "@/components/QuoteCTA";
 
 export const metadata: Metadata = {
   title: "Our Plants | Dakshayani Minerals",
   description:
     "Three strategically located crushing plants delivering aggregates and manufactured sand with consistent quality across the Bangalore region.",
+  alternates: { canonical: "/plants" },
 };
 
 export default function PlantsPage() {
@@ -56,6 +58,7 @@ export default function PlantsPage() {
       </section>
 
       <PlantsShowcase />
+      <QuoteCTA title="Supply From the Plant Nearest You" />
     </>
   );
 }

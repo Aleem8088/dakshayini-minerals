@@ -6,7 +6,8 @@ import FaqSection from "@/components/FaqSection";
 export const metadata: Metadata = {
   title: "Contact Us | Dakshayani Minerals",
   description:
-    "Get in touch with Dakshayani Minerals for bulk orders, pricing, and delivery schedules.",
+    "Get in touch with Dakshayani Minerals for bulk orders, pricing, and delivery schedules. Answers to common questions about M-Sand, aggregates, ordering and delivery.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

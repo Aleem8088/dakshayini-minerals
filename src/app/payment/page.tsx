@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Make a Payment | Dakshayani Minerals",
   description:
     "Pay for your Dakshayani Minerals order by UPI or bank transfer and send our team the confirmation in a few simple steps.",
+  alternates: { canonical: "/payment" },
 };
 
 const steps = [

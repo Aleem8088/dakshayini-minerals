@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { SITE } from "@/lib/site";
+import { SITE, mailHref, telHref, whatsappHref } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -57,31 +57,41 @@ export default function Footer() {
                   Govindraj Gardens, RT Nagar, Bangalore - 560032
                 </span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <a href={telHref} className="flex items-center gap-1.5 group">
                 <img src="/icons/footer-phone.svg" alt="" className="w-[18px] h-[18px] shrink-0" />
-                <span className="text-base text-[var(--color-text)]">{SITE.phoneDisplay}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
+                <span className="text-base text-[var(--color-text)] group-hover:text-black">{SITE.phoneDisplay}</span>
+              </a>
+              <a href={mailHref()} className="flex items-center gap-1.5 group">
                 <img src="/icons/footer-email.svg" alt="" className="w-[18px] h-[18px] shrink-0" />
-                <span className="text-base text-[var(--color-text)]">{SITE.email}</span>
-              </div>
+                <span className="text-base text-[var(--color-text)] group-hover:text-black break-all">{SITE.email}</span>
+              </a>
               <div className="flex items-center gap-1.5">
                 <img src="/icons/footer-clock.svg" alt="" className="w-[18px] h-[18px] shrink-0" />
-                <span className="text-base text-[var(--color-text)]">Mon&ndash;Sat: 8AM &ndash; 6PM</span>
+                <span className="text-base text-[var(--color-text)]">{SITE.hours}</span>
               </div>
-              <Link
-                href="/payment"
-                className="small-caps self-start border border-[var(--color-brand)] px-4 py-2 text-base font-medium text-[var(--color-brand)] transition-colors duration-300 hover:bg-[var(--color-brand)] hover:text-white"
-              >
-                Make a Payment
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="small-caps border border-[var(--color-brand)] bg-[var(--color-brand)] px-4 py-2 text-base font-medium text-white transition-colors duration-300 hover:bg-white hover:text-[var(--color-brand)]"
+                >
+                  WhatsApp Us
+                </a>
+                <Link
+                  href="/payment"
+                  className="small-caps border border-[var(--color-brand)] px-4 py-2 text-base font-medium text-[var(--color-brand)] transition-colors duration-300 hover:bg-[var(--color-brand)] hover:text-white"
+                >
+                  Make a Payment
+                </Link>
+              </div>
             </div>
           </div>
         </div>
 
         <div className="mt-10 pt-6 border-t border-black/10">
           <p className="text-sm text-[#3d3d3d]">
-            &copy; 2025 Dakshayani Minerals. All rights reserved.
+            &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
         </div>
       </div>

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "About Us | Dakshayani Minerals",
   description:
     "Learn about Dakshayani Minerals — a fully integrated aggregates and sand processing supplier serving Bangalore's construction industry.",
+  alternates: { canonical: "/about" },
 };
 
 type Leader = {

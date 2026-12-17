@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ProductsCatalog from "@/components/ProductsCatalog";
+import QuoteCTA from "@/components/QuoteCTA";
 
 export const metadata: Metadata = {
   title: "Our Products | Dakshayani Minerals",
   description:
-    "Engineered aggregates and manufactured sand — M-Sand, P-Sand, W-Sand, GSB and Wet Mix Macadam — graded for consistent construction performance.",
+    "M-Sand, P-Sand, 6mm to 40mm aggregates, GSB and Wet Mix Macadam — manufactured sand and aggregates graded for consistent construction performance.",
+  alternates: { canonical: "/products" },
 };
 
 const useCases = [
@@ -40,6 +42,7 @@ export default function ProductsPage() {
       </section>
 
       <ProductsCatalog />
+      <QuoteCTA />
     </>
   );
 }
