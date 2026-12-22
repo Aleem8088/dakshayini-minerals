@@ -66,6 +66,7 @@ const businessJsonLd = {
     },
   ],
   areaServed: "Bangalore",
+  sameAs: [SITE.socials.instagram, SITE.socials.facebook],
 };
 
 export default function RootLayout({

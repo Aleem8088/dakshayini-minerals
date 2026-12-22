@@ -14,6 +14,23 @@ export const SITE = {
     postalCode: "560032",
     country: "IN",
   },
+  socials: {
+    instagram: "https://www.instagram.com/dakshayaniminerals/",
+    facebook: "https://www.facebook.com/profile.php?id=61594982077830",
+  },
+  /** Other businesses of the promoters, shown in the footer. */
+  groupBusinesses: [
+    {
+      name: "Patel’s Inn Club & Resort",
+      website: "https://patelsinn.com/",
+      instagram: "https://www.instagram.com/patelsinnclub/",
+    },
+    {
+      name: "Amodaa Estates",
+      website: "https://amodaaestates.com/",
+      instagram: "https://www.instagram.com/amodaa_estates/",
+    },
+  ],
 } as const;
 
 export const telHref = `tel:+${SITE.whatsapp}`;

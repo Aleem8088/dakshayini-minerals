@@ -1,6 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SITE, mailHref, telHref, whatsappHref } from "@/lib/site";
+import { FacebookIcon, GlobeIcon, InstagramIcon } from "./SocialIcons";
+
+const iconBtn =
+  "flex h-10 w-10 items-center justify-center border border-[#D7D7D7] text-[#333] transition-colors duration-300 hover:border-[var(--color-brand)] hover:bg-[var(--color-brand)] hover:text-white";
 
 export default function Footer() {
   return (
@@ -30,6 +34,29 @@ export default function Footer() {
               Bangalore&apos;s construction industry from three strategically
               located crushing plants.
             </p>
+            <div className="flex flex-col gap-3">
+              <p className="small-caps text-lg font-medium text-black">Follow Us</p>
+              <div className="flex gap-3">
+                <a
+                  href={SITE.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Dakshayani Minerals on Instagram"
+                  className={iconBtn}
+                >
+                  <InstagramIcon />
+                </a>
+                <a
+                  href={SITE.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Dakshayani Minerals on Facebook"
+                  className={iconBtn}
+                >
+                  <FacebookIcon />
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="lg:order-2 flex flex-col gap-5">
@@ -89,7 +116,35 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-black/10">
+        <div className="mt-10 flex flex-col gap-4 border-t border-black/10 pt-6 lg:flex-row lg:items-center lg:gap-8">
+          <p className="small-caps shrink-0 text-lg font-medium text-black">Our Other Businesses</p>
+          <ul className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-10">
+            {SITE.groupBusinesses.map((b) => (
+              <li key={b.name} className="flex items-center gap-3">
+                <a
+                  href={b.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-base text-[var(--color-text)] underline-offset-4 hover:text-black hover:underline"
+                >
+                  <GlobeIcon />
+                  {b.name}
+                </a>
+                <a
+                  href={b.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${b.name} on Instagram`}
+                  className="flex h-8 w-8 items-center justify-center border border-[#D7D7D7] text-[#333] transition-colors duration-300 hover:border-[var(--color-brand)] hover:bg-[var(--color-brand)] hover:text-white"
+                >
+                  <InstagramIcon className="h-4 w-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-6 pt-6 border-t border-black/10">
           <p className="text-sm text-[#3d3d3d]">
             &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>

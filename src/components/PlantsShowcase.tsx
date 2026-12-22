@@ -17,7 +17,7 @@ const plants: Plant[] = [
   {
     tab: "Devanahalli – Unit 1",
     image: "/images/plants/devanahalli-unit-1.jpg",
-    mapQuery: "13.2992142,77.6707173",
+    mapQuery: "13.3052827,77.6712152",
     headline:
       "A proven and reliable facility with over a decade of operational experience, supporting residential and infrastructure projects with consistent material supply.",
     specs: [
@@ -31,7 +31,7 @@ const plants: Plant[] = [
   {
     tab: "Devanahalli – Unit 2",
     image: "/images/plants/devanahalli-unit-2.jpg",
-    mapQuery: "13.3052827,77.6712152",
+    mapQuery: "13.2992142,77.6707173",
     headline:
       "A next-generation plant designed for higher consistency, optimized particle shape, and reduced variability in output. Built to handle large-scale infrastructure and high-volume concrete demand with improved efficiency and quality control.",
     specs: [
@@ -150,7 +150,7 @@ export default function PlantsShowcase() {
 
           {/* Details row */}
           <div className="px-6 md:px-[100px]">
-            <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-10 lg:flex-row lg:gap-[60px]">
+            <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-10 lg:flex-row lg:items-start lg:gap-[60px]">
               <div className="h-[280px] w-full overflow-hidden bg-[#1d1d1d] lg:h-[437px] lg:w-[615px] lg:shrink-0">
                 <iframe
                   key={plant.mapQuery}
